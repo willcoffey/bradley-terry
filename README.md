@@ -27,7 +27,7 @@ spreadsheet function  with a table of wins, or a list of pairings. E.g.
 | **6** | Nora | Saffitz |
 | **7** | Saffitz | Tollhouse |
 | **8** | Tollhouse | Saffitz |
-`=BRADLEYTERRY(A:B)`
+|       | `=BRADLEYTERRY(A:B)`|
 
 or a table of wins
 
@@ -38,12 +38,18 @@ or a table of wins
 | **3** | Tollhouse | 0 | 0 | 2 | 1 |
 | **4** | Saffitz | 0 | 1 | 0 | 1 |
 | **5** | Pillsbury | 0 | 0 | 0 | 0 |
-`=BRADLEYTERRY(A1:E5)`
+|       | `=BRADLEYTERRY(A1:E5)` | | | | |
 
 @TODO - For example usage see [this google sheet][1]
-
 [1]: https://example.com
 
+
+# Development
+@ TODO
+ - notes about google sheets comments, preserving through build step so you get comments in sheets
+ - better way to deploy to sheets? Can you make global custom funtions?
+ - terminal utility docs and tests
+ - some notes on tournament design, etc
 
 # Sources
 I am following the details from [Newman - Efficient computation of rankings from pairwise comparisons][2]
