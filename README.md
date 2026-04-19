@@ -1,21 +1,24 @@
 <script src ="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs" type="module"></script>
-# Bradley-Terry implementation
 
-This is intended to be a simple implementation of the [Bradley-Terry][1] model. Code is written for
-easy of readability and verifiability over performance.
+@TODO - After draft complete, do everything on a fresh clone to catch anything I've missed
 
-Note that this has not been thoroughly tested.
-
-[1]: https://en.wikipedia.org/wiki/Bradley%E2%80%93Terry_model
+# Summary
+This is an implementation of the Bradley-Terry model used to find strength scores for items through
+pairwise comparison. It can be imported as typescript library on most environments and has a build
+for using in google sheets as a custom formula.
 
 # Usage
+## As A Library
+
+## In Google Sheets
 `gsheet-wrapper.ts` is a wrapper function around the library that allows for usage as a Google
 Apps Script extension providing the custom formula `BRADLEYTERRY` for usage inside a google
-sheet. 
+sheet. To use it, copy the contents of the built script from `dist/gsheets-wrapper.js` into a
+Apps Script project (Extensions -> Apps Script) attached to the current sheet. 
 
-The file is bundled using `esbuild` to `dist/gsheet-wrapper.js`. Simply copy the contents of this
-file to Apps Script (Extensions -> Apps Script) to make it available. Then you be able to use the
-spreadsheet function  with a table of wins, or a list of pairings. E.g.
+The formula supports two input formats, either a 2xN table of matches, where each row represents
+a single match where the first item is greater than the second. Or as a NxN table with each position
+representing wins of the row item over the column item.
 
 |   | A | B |
 |---|---|---|
@@ -29,7 +32,6 @@ spreadsheet function  with a table of wins, or a list of pairings. E.g.
 | **8** | Tollhouse | Saffitz |
 `=BRADLEYTERRY(A:B)`
 
-or a table of wins
 
 |   | A | B | C | D | E |
 |---|---|---|---|---|---|
@@ -40,9 +42,15 @@ or a table of wins
 | **5** | Pillsbury | 0 | 0 | 0 | 0 |
 `=BRADLEYTERRY(A1:E5)`
 
-@TODO - For example usage see [this google sheet][1]
+## Building Sheets Script
+The `gsheet-wrapper.js` can be built using `npm run build-gsheet` which will produce a functional
+version. However, this will alter the comments in the typescript file, so the `js` file must
+be manually edited (or agentically) after the build to 
 
-[1]: https://example.com
+---
+
+
+[1]: https://en.wikipedia.org/wiki/Bradley%E2%80%93Terry_model
 
 
 # Sources
@@ -51,8 +59,7 @@ as I found it the most straightforward and readable method while still being eff
 noting is [MM algorithms for generalized Bradley-Terry models][3] which has a very similar method
 that I assume converges faster. The current (Feb 2026) wikipedia page for Bradley-terry mixes
 these two algorithms in the Inference/Worked example section leading to confusion. The example table
-is also not a strongly connected graph, and this fact is not accounted for leading to erroneous
-results.
+is also not a strongly connected graph, and this fact is not accounted for.
 
 From formula 26 in the Newman paper
 
