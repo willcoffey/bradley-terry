@@ -62,7 +62,6 @@ export class BradleyTerry {
 
 /**
  * Verifies the wins table has entries and is N x N, i.e. square
- * @TODO - Check the diagonals (competitor vs itself). How does this effect model?
  */
 function assertValidWinsTable(table: WinsTable) {
   if (!table.length) throw "No entries in wins table";

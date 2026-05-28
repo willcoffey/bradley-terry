@@ -7,10 +7,6 @@ import { BradleyTerry } from "../bradley-terry";
  *
  * Multiple lines, each representing a different tournament strategies
  */
-interface Results {
-  random: Record<string, number>;
-}
-
 interface Trial {
   parameters: {
     competitors: number;
@@ -29,10 +25,6 @@ interface Settings {
   step: number;
   number_of_datapoints: number;
   runs: number;
-}
-
-function test() {
-  runTrials();
 }
 
 /**
@@ -104,7 +96,7 @@ xychart-beta
     title "Mean Strength Error vs Matches for ${settings.competitors} competitors"
     x-axis "Trials" ${x_axis[0]} --> ${x_axis[x_axis.length - 1]}
     line "Random" [${y_axis[0].map((n: number) => n.toFixed(4)).join(", ")}]
-    line "Random" [${y_axis[1].map((n: number) => n.toFixed(4)).join(", ")}]
+    line "Round Robin" [${y_axis[1].map((n: number) => n.toFixed(4)).join(", ")}]
 ${"```"}`;
   console.log(md);
 
@@ -114,7 +106,7 @@ xychart-beta
     title "Kendall Tau Rank Error vs Matches for ${settings.competitors} competitors"
     x-axis "Trials" ${x_axis[0]} --> ${x_axis[x_axis.length - 1]}
     line "Random" [${rank_errors[0].map((n: number) => n.toFixed(4)).join(", ")}]
-    line "Random" [${rank_errors[1].map((n: number) => n.toFixed(4)).join(", ")}]
+    line "Round Robin" [${rank_errors[1].map((n: number) => n.toFixed(4)).join(", ")}]
 ${"```"}`);
 
   console.log(`
@@ -213,14 +205,6 @@ function playRoundRobin(strengths: number[], rounds: number): number[][] {
   for (let i = 0; i < strengths.length; i++) {
     for (let j = i + 1; j < strengths.length; j++) {
       matchTable.push([i, j]);
-      /*
-        const p = strengths[i] / (strengths[i] + strengths[j]);
-        if (Math.random() < p) {
-          winsTable[i][j] += 1;
-        } else {
-          winsTable[j][i] += 1;
-        }
-        */
       if (!rounds) break;
     }
     if (!rounds) break;
@@ -335,4 +319,4 @@ function normalRandom(): number {
   return num;
 }
 
-test();
+runTrials();

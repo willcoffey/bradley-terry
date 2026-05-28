@@ -1,11 +1,9 @@
 import { BradleyTerry, WinsTable } from "./bradley-terry";
 
-type Pairings = any;
-type LabeledWinsTable = any;
-
-type HeaderRow = string[];
+type Pairings = (string | number)[][];
+type LabeledWinsTable = (string | number)[][];
 type SheetsRow = [string, ...number[]];
-type SheetsTable = [HeaderRow, ...SheetsRow[]];
+
 /*!
 /**
  * Computes Bradley-Terry model scores for a set of competitors.
@@ -18,7 +16,7 @@ type SheetsTable = [HeaderRow, ...SheetsRow[]];
  * @return {Array[][]} Two-column array of [label, score] pairs.
  * @customfunction
  */
-function BRADLEYTERRY(data: WinsTable | Pairings | LabeledWinsTable, labeled?: boolean = true) {
+function BRADLEYTERRY(data: WinsTable | Pairings | LabeledWinsTable, labeled: boolean = true) {
   const { table, labels } = coerceToTable(data, labeled);
   const solution = BradleyTerry.compute(table).map((v, i) => {
     return [labels[i], v];
@@ -40,7 +38,7 @@ function BRADLEYTERRY(data: WinsTable | Pairings | LabeledWinsTable, labeled?: b
  */
 function BRADLEYTERRY_TABLE(
   data: WinsTable | Pairings | LabeledWinsTable,
-  labeled?: boolean = true,
+  labeled: boolean = true,
 ) {
   const { table, labels } = coerceToTable(data, labeled);
   const rows: SheetsRow[] = table.map((v, i) => {
@@ -98,7 +96,6 @@ function coerceToTable(
   } else {
     throw "Input must either be a table of wins or a list of pairings. (either a square matrix or array of [ a, b ])";
   }
-  return { table: [], labels: [] };
 }
 
 interface WinsObject {

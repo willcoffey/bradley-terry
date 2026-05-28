@@ -11,7 +11,7 @@ for using in google sheets as a custom formula included in `dist/`.
 ## As A Library
 
 ## In Google Sheets
-`dist/gsheet-wrapper.ts` is a wrapper function around the library that allows for usage as a Google
+`dist/gsheets-wrapper.js` is a wrapper function around the library that allows for usage as a Google
 Apps Script extension providing the custom formula `BRADLEYTERRY` for usage inside a google
 sheet. To use it, copy the contents of the built script from `dist/gsheets-wrapper.js` into a
 Apps Script project (Extensions -> Apps Script) attached to the current sheet. 
@@ -43,7 +43,7 @@ representing wins of the row item over the column item.
 `=BRADLEYTERRY(A1:E5)`
 
 ## Building Sheets Script
-The `gsheet-wrapper.js` can be built using `npm run build-gsheet` which will produce a functional
+The `gsheets-wrapper.js` can be built using `npm run build-gsheet` which will produce a functional
 version. However, this will alter the comments in the typescript file, so the `js` file must
 be manually edited (or agentically) after the build to remove the `/*!` lines above the 
 `BRADLEYTERRY` and `BRADLEYTERRY_TABLE` to enable formula help in google sheets.

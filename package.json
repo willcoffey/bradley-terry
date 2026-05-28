@@ -1,6 +1,6 @@
 {
   "name": "bradley-terry",
-  "main": "./src/bradley-terry.js",
+  "main": "./src/bradley-terry.ts",
   "scripts": {
     "test": "vitest run",
     "build-gsheet": "esbuild ./src/gsheets-wrapper.ts --bundle --format=esm --legal-comments=inline --tree-shaking=false --outfile=dist/gsheets-wrapper.js\necho \"Remember to edit esbuild comments for BRADLEYTERRY and BRADLEYTERRY_TABLE to remove the /*! so the docs work in gsheets\""
