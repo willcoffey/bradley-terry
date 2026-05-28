@@ -1,5 +1,12 @@
 {
   "name": "bradley-terry",
+  "description": "TypeScript implementation of the Bradley-Terry model for computing strength scores from pairwise comparisons. Usable as a library or as a Google Sheets custom formula.",
+  "author": "Will Coffey",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/willcoffey/bradley-terry"
+  },
   "main": "./src/bradley-terry.ts",
   "scripts": {
     "test": "vitest run",

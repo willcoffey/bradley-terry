@@ -94,7 +94,7 @@ function logGraph(results: Record<string, Record<string, Trial>>, settings: Sett
 ${"```"}mermaid
 xychart-beta
     title "Mean Strength Error vs Matches for ${settings.competitors} competitors"
-    x-axis "Trials" ${x_axis[0]} --> ${x_axis[x_axis.length - 1]}
+    x-axis "Matches" ${x_axis[0]} --> ${x_axis[x_axis.length - 1]}
     line "Random" [${y_axis[0].map((n: number) => n.toFixed(4)).join(", ")}]
     line "Round Robin" [${y_axis[1].map((n: number) => n.toFixed(4)).join(", ")}]
 ${"```"}`;
@@ -104,7 +104,7 @@ ${"```"}`;
 ${"```"}mermaid
 xychart-beta
     title "Kendall Tau Rank Error vs Matches for ${settings.competitors} competitors"
-    x-axis "Trials" ${x_axis[0]} --> ${x_axis[x_axis.length - 1]}
+    x-axis "Matches" ${x_axis[0]} --> ${x_axis[x_axis.length - 1]}
     line "Random" [${rank_errors[0].map((n: number) => n.toFixed(4)).join(", ")}]
     line "Round Robin" [${rank_errors[1].map((n: number) => n.toFixed(4)).join(", ")}]
 ${"```"}`);
@@ -113,7 +113,7 @@ ${"```"}`);
 ${"```"}mermaid
 xychart-beta
     title "Odds Correct Winner vs Matches for ${settings.competitors} competitors"
-    x-axis "Trials" ${x_axis[0]} --> ${x_axis[x_axis.length - 1]}
+    x-axis "Matches" ${x_axis[0]} --> ${x_axis[x_axis.length - 1]}
     line "Random" [${correct_winner[0].map((n: number) => n.toFixed(4)).join(", ")}]
     line "Round Robin" [${correct_winner[1].map((n: number) => n.toFixed(4)).join(", ")}]
 ${"```"}`);
