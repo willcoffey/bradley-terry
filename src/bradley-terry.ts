@@ -9,8 +9,8 @@
  */
 export type WinsTable = number[][];
 
-const MAX_ITERATIONS = 1000;
-const TOLERANCE = .0001;
+const MAX_ITERATIONS = 100000;
+const TOLERANCE = .0000001;
 
 export class BradleyTerry {
   static compute(table: WinsTable): number[] {

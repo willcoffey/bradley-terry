@@ -1,14 +1,17 @@
-// bradley-terry.ts
-var MAX_ITERATIONS = 300;
-var TOLERANCE = 1e-4;
+// src/bradley-terry.ts
+var MAX_ITERATIONS = 1e5;
+var TOLERANCE = 1e-7;
 var BradleyTerry = class _BradleyTerry {
   static compute(table) {
     assertValidWinsTable(table);
     let params = table[0].map(() => 1);
     let change = Infinity;
-    for (let i = 0; i < MAX_ITERATIONS; i++) {
+    for (let i = 0; i < MAX_ITERATIONS + 1; i++) {
       [params, change] = _BradleyTerry.computeNextIteration(params, table);
       if (change < TOLERANCE) break;
+      if (i === MAX_ITERATIONS) {
+        throw `BradleyTerry failed to converge on solution after ${i} iterations`;
+      }
     }
     return params;
   }
@@ -47,7 +50,6 @@ function assertValidWinsTable(table) {
   }
 }
 
-// gsheets-wrapper.ts
 /**
  * Computes Bradley-Terry model scores for a set of competitors.
  *

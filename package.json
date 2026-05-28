@@ -1,16 +1,12 @@
 {
   "name": "bradley-terry",
-  "description": "This is intended to be a simple implementation of the [Bradley-Terry][1] model. Code is written for easy of readability and verifiability over performance.",
-  "bugs": {
-    "url": "https://github.com/willcoffey/bradley-terry/issues"
-  },
-  "main": "bradley-terry.js",
+  "main": "./src/bradley-terry.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev_readme": "nodemon --watch README.md --exec \"markdown_compile README.md > index.html\"",
-    "build-gsheet": "esbuild gsheets-wrapper.ts --bundle --format=esm --legal-comments=inline --tree-shaking=false --outfile=dist/gsheets-wrapper.js\necho \"Remember to edit esbuild comments for BRADLEYTERRY and BRADLEYTERRY_TABLE to remove the /*! so the docs work in gsheets\""
+    "test": "vitest run",
+    "build-gsheet": "esbuild ./src/gsheets-wrapper.ts --bundle --format=esm --legal-comments=inline --tree-shaking=false --outfile=dist/gsheets-wrapper.js\necho \"Remember to edit esbuild comments for BRADLEYTERRY and BRADLEYTERRY_TABLE to remove the /*! so the docs work in gsheets\""
   },
   "devDependencies": {
-    "esbuild": "^0.27.3"
+    "esbuild": "^0.27.3",
+    "vitest": "^4.1.4"
   }
 }
