@@ -9,6 +9,29 @@ for using in google sheets as a custom formula included in `dist/`.
 
 # Usage
 ## As A Library
+`BradleyTerry.compute(table)` takes an NxN wins table and returns an array of
+strength scores in the same order as the rows. The wins table is a square
+matrix where `table[i][j]` is the number of times competitor `i` beat
+competitor `j`. The diagonal is unused (a competitor does not play itself).
+
+```ts
+import { BradleyTerry } from "./src/bradley-terry";
+
+const labels = ["Nora", "Tollhouse", "Saffitz", "Pillsbury"];
+const wins = [
+  [0, 1, 1, 1],
+  [0, 0, 2, 1],
+  [0, 1, 0, 1],
+  [0, 0, 0, 0],
+];
+
+const strengths = BradleyTerry.compute(wins);
+for (let i = 0; i < labels.length; i++) {
+  console.log(`${labels[i]}: ${strengths[i].toFixed(4)}`);
+}
+```
+
+See [`example.ts`](./example.ts) for a runnable version.
 
 ## In Google Sheets
 `dist/gsheets-wrapper.js` is a wrapper function around the library that allows for usage as a Google
