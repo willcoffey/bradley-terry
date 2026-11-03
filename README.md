@@ -81,7 +81,7 @@ that I assume converges faster. The current (Feb 2026) wikipedia page for Bradle
 these two algorithms in the Inference/Worked example section leading to confusion. The example table
 is also not a strongly connected graph, and this fact is not accounted for.
 
-From formula 26 in the Newman paper
+From formula 27 in the Newman paper
 
 $`\pi'_i = \frac{1/(\pi_i + 1) + \sum_j w_{ij} \pi_j / (\pi_i + \pi_j)}{1/(\pi_i + 1) + \sum_j w_{ji} / (\pi_i + \pi_j)}`$
 

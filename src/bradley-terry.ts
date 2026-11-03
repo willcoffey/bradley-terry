@@ -10,7 +10,7 @@
 export type WinsTable = number[][];
 
 const MAX_ITERATIONS = 100000;
-const TOLERANCE = .0000001;
+const TOLERANCE = 1e-10;
 
 export class BradleyTerry {
   static compute(table: WinsTable): number[] {
@@ -30,16 +30,16 @@ export class BradleyTerry {
   }
 
   /**
-   * Returns the result of applying formula 26 from the newman paper once.
+   * Returns the result of applying formula 27 from the newman paper once.
    */
   static computeNextIteration(params: number[], table: WinsTable): [number[], number] {
-    const params_next = [];
+    const params_next = params.slice();
     let change = 0;
     for (let i = 0; i < params.length; i++) {
-      params_next[i] = BradleyTerry.computeNextParam(i, params, table);
-      change += Math.pow(params_next[i] - params[i], 2);
+      const prev = params[i];
+      params_next[i] = BradleyTerry.computeNextParam(i, params_next, table);
+      change = Math.max(change, Math.abs(params_next[i] - prev) / prev);
     }
-    change = change / params.length;
     return [params_next, change];
   }
 
